@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mahal</title>
+    <style>
+        /* --- General Styling --- */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffdde1;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating background hearts */
+        .bg-heart {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 182, 193, 0.6);
+            animation: float 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- Containers --- */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Text Styling --- */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+
+        .apology-text {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .btn-start {
+            background-color: #ff4d6d;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-no {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Big Heart Animation --- */
+        .big-heart {
+            font-size: 100px;
+            color: #ff4d6d;
+            cursor: pointer;
+            animation: beat 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* --- Long Message Card --- */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 85%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-height: 70vh;
+            overflow-y: auto;
+            border: 2px solid #ffb6c1;
+            animation: fadeIn 1s ease-in-out;
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-card h2 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .message-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-line; /* Keeps line breaks */
+        }
+
+        /* Custom Scrollbar */
+        .message-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        .message-card::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+    <div id="step-1" class="container">
+        <button class="btn btn-start" onclick="goToStep2()">Tap Me, Mahal</button>
+    </div>
+
+    <div id="step-2" class="container hidden">
+        <h1>Hi Mahal...</h1>
+        <p class="apology-text">I am sincerely sorry. <br>I love you so much. <br>Will you please forgive me?</p>
+        <div>
+            <button class="btn btn-yes" onclick="goToStep3()">Yes</button>
+            <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="step-3" class="container hidden">
+        <div class="big-heart" onclick="goToStep4()">❤</div>
+        <p style="color: #888; font-size: 0.9rem;">(Tap my heart that you hold, mahal  ko)</p>
+    </div>
+
+    <div id="step-4" class="container hidden">
+        <div class="message-card">
+            <h2>For My Mahal</h2>
+            <div class="message-content">
+                Hi mahal, please take time to read this message. Weve known each other for about almost a year now and i am so glad that you came into my life and you have no idea how much youve made it much more better, i will be forever blessed and thankful for that. 
+                
+                I know i havent been the best since the start, i have made terrible mistakes and mess that cant be undone, but all along from the very beginning that i loved you genuinely and that has never stopped even at this moment that im making this message. I love you so much that i never want to lose you again, i really am sincerely sorry for making it hard for you to feel my love genuinely but i never doubted myself that what i feel for you was the best thing i could ever done. 
+                
+                I have made so much mistakes and wrong decisions but there is this one thing ive made that will never ever be wrong which is choosing you always and never giving up on us and you because i know someday all of this will come out worth it. I know there are a lot better than me and you could have chosen another but mahal im so glad you chose me although somehow it was not always a good thing for you. 
+                
+                I really am sorry mahal for all the mistakes ive done that hurted you, i am promising you and ill guarantee you that ill be much more better than i was before for the sake of your heart and future mahal, I LOVE YOU WITH ALL MY HEART AND LIFE.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToStep2() {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+        }
+
+        // No button does nothing as requested
+        document.getElementById('noBtn').addEventListener('click', function() {
+            console.log("No response.");
+        });
+
+        function goToStep3() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+        }
+
+        function goToStep4() {
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
